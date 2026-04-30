@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: black;
+        color: white;
+        text-align: center;
+        padding: 50px;
+    }
+
+    h2 {
+        margin-bottom: 20px;
+        animation: bounce 1.2s infinite;
+    }
+
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(10px); }
+    }
+
+    img {
+        width: 200px;
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+
+    img:hover {
+        transform: scale(1.1);
+    }
+
+    #letter {
+        opacity: 0;
+        visibility: hidden;
+        margin-top: 30px;
+        padding: 20px;
+        background: #111;
+        border-radius: 10px;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+        box-shadow: 0 0 15px rgba(255,255,255,0.1);
+        text-align: left;
+        transition: opacity 1s ease;
+    }
+
+    #letter.show {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    #finalMessage {
+        display: none;
+        margin-top: 30px;
+        font-size: 18px;
+        color: #aaa;
+    }
+</style>
+</head>
+
+<body>
+
+<h2>Click ↓</h2>
+
+<img src="o.gif" onclick="startLetter()" alt="Clickable GIF">
+
+<div id="letter">
+    <h3 id="title"></h3>
+    <p id="text"></p>
+</div>
+
+<div id="finalMessage">
+    You've reached the end... but not really.
+    <br><br>
+    I love you. Always.
+</div>
+
+<div class="video-link">
+    <p>There’s something I want you to listen to:</p>
+    <a href="https://www.youtube.com/watch?v=nQJEp-k-ogs&list=RDnQJEp-k-ogs&start_radio=1" target="_blank">
+        Click here to watch
+    </a>
+</div>
+
+<script>
+const letters = [
+{
+title: "N is for Nuances",
+message: `This is gonna be different from the previous letters lol...`
+},
+{
+title: "A is for Appreciation",
+message: `I appreciate everything you've done for me...`
+},
+{
+title: "L is for Love",
+message: `I love you. I truly do. Madly, deeply.`
+}
+];
+
+let currentLetter = 0;
+let index = 0;
+let viewed = new Array(letters.length).fill(false);
+
+function typeWriter(text) {
+    if (index < text.length) {
+        document.getElementById("text").innerHTML += text.charAt(index);
+        index++;
+        setTimeout(() => typeWriter(text), 25);
+    }
+}
+
+function startLetter() {
+    const letter = document.getElementById("letter");
+    const title = document.getElementById("title");
+    const textBox = document.getElementById("text");
+
+    letter.classList.add("show");
+
+    textBox.innerHTML = "";
+    index = 0;
+
+    title.innerHTML = letters[currentLetter].title;
+    typeWriter(letters[currentLetter].message);
+
+    viewed[currentLetter] = true;
+
+    currentLetter++;
+
+    if (currentLetter >= letters.length) {
+        currentLetter = 0;
+    }
+
+    if (viewed.every(v => v === true)) {
+        document.getElementById("finalMessage").style.display = "block";
+    }
+}
+</script>
+
+</body>
+</html>
